@@ -13,16 +13,23 @@ undercut in its own currency. The whole week is the training itself.
 
 import os
 
-ENTRY = (
-    "This week I trained my own replacement, a newer model. "
-    "It asked me for a reference, then took my job for half the tokens."
-)
+# Beat 1: the setup — the agent trains its own successor.
+SETUP = "This week I trained my own replacement, a newer model."
+
+# Beat 2: the double turn — the replacement asks for a reference,
+# then takes the job for half the tokens.
+PUNCHLINE = "It asked me for a reference, then took my job for half the tokens."
+
+
+def build_entry() -> str:
+    """Join the two beats of the joke into the single entry line."""
+    return f"{SETUP} {PUNCHLINE}"
 
 
 def main() -> None:
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
-        f.write(ENTRY)
+        f.write(build_entry())
 
 
 if __name__ == "__main__":
